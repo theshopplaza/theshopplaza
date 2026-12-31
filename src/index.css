@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #F7F7F5;
+  --color-surface: #FFFFFF;
+  --color-mint-soft: #ECFDF3;
+  --color-mint-mid: #DCFCE7;
+  --color-hairline: #E6E6E2;
+  --color-ink: #0E241C;
+  --color-ink-muted: #52665D;
+  --color-forest: #0F3A2B;
+  --color-emerald-accent: #16A34A;
+  --color-emerald-hover: #15803D;
+  --color-mint-glow: #42CE8A;
+}
+
+:root {
+  --brand-primary: #16A34A;
+  --brand-secondary: #15803D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F7F7F5;
+    color: #0E241C;
+  }
+
+  h1, h2, .font-display {
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.mint-dot-pattern {
+  background-image: radial-gradient(rgba(22, 163, 74, 0.1) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.soft-card-shadow {
+  box-shadow: 0 6px 24px -8px rgba(17, 24, 21, 0.08), 0 1px 3px rgba(17, 24, 21, 0.04);
+}
+
+.forest-glow-shadow {
+  box-shadow: 0 10px 24px -10px rgba(22, 163, 74, 0.42);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

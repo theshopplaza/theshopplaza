@@ -1,0 +1,310 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Explicitly granted administrator role document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "grantedAt": { "type": "string", "format": "date-time" },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["uid", "email", "displayName", "grantedAt", "grantedBy"]
+    },
+    "AdminEmail": {
+      "title": "AdminEmail",
+      "description": "Email-based administrator allowlist entry keyed by lowercase verified email address.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 200, "pattern": "^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$" },
+        "label": { "type": "string", "maxLength": 80 },
+        "addedAt": { "type": "string", "format": "date-time" },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "addedByEmail": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["email", "label", "addedAt", "addedBy", "addedByEmail"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer account profile containing PII isolated strictly to the owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 400 },
+        "district": { "type": "string", "maxLength": 80 },
+        "isActive": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["customer"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "phone", "address", "district", "isActive", "role", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Storefront product category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "imageUrl", "isActive", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item with stock, pricing, and editorial flags.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "sku": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "regularPrice": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "soldCount": { "type": "number" },
+        "images": { "type": "array", "description": "Up to 8 HTTPS or local asset image URLs." },
+        "isFeatured": { "type": "boolean" },
+        "isPopular": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "sku", "description", "categoryId", "categoryName", "regularPrice", "discountPrice", "stock", "soldCount", "images", "isFeatured", "isPopular", "isActive", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Homepage promotional slider banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 280 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "ctaLabel": { "type": "string", "maxLength": 48 },
+        "destinationUrl": { "type": "string", "maxLength": 300 },
+        "theme": { "type": "string", "enum": ["dark", "light", "editorial"] },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "imageUrl", "ctaLabel", "destinationUrl", "theme", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with line items, shipping address, payment selection, and fulfillment status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "deliveryNotes": { "type": "string", "maxLength": 500 },
+        "items": { "type": "array", "description": "Bounded list of up to 30 ordered product snapshots." },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "bkash", "nagad", "rocket"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "verification_required", "paid", "refunded"] },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "paymentScreenshotUrl": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"] },
+        "stockRestored": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerEmail", "phone", "address", "district", "deliveryNotes", "items", "subtotal", "shippingFee", "total", "paymentMethod", "paymentStatus", "paymentReference", "status", "stockRestored", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Strictly non-PII public order tracking projection keyed by unique Order ID for exact lookup only (no list queries allowed).",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "district": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "items": { "type": "array", "description": "Bounded list of up to 30 ordered product snapshots without PII." },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "bkash", "nagad", "rocket"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "verification_required", "paid", "refunded"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "orderId", "district", "items", "subtotal", "shippingFee", "total", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Real-time customer support thread keyed by customer UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "lastSenderRole": { "type": "string", "enum": ["customer", "admin"] },
+        "unreadForAdmin": { "type": "number" },
+        "unreadForCustomer": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "customerEmail", "lastMessage", "lastSenderRole", "unreadForAdmin", "unreadForCustomer", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Single message inside a customer support conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["customer", "admin"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public branding, layout, and storefront configuration managed by admins.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "faviconUrl": { "type": "string", "maxLength": 1000 },
+        "primaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "secondaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "currencySymbol": { "type": "string", "minLength": 1, "maxLength": 6 },
+        "announcementText": { "type": "string", "maxLength": 160 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "showFeaturedSection": { "type": "boolean" },
+        "showLatestSection": { "type": "boolean" },
+        "showPopularSection": { "type": "boolean" },
+        "showOffersSection": { "type": "boolean" },
+        "shippingFeeStandard": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "contactAddress": { "type": "string", "maxLength": 300 },
+        "socialInstagram": { "type": "string", "maxLength": 300 },
+        "socialFacebook": { "type": "string", "maxLength": 300 },
+        "socialYoutube": { "type": "string", "maxLength": 300 },
+        "footerNote": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteName", "logoUrl", "faviconUrl", "primaryColor", "secondaryColor", "currencySymbol", "announcementText", "tagline", "showFeaturedSection", "showLatestSection", "showPopularSection", "showOffersSection", "shippingFeeStandard", "freeShippingThreshold", "contactEmail", "contactPhone", "contactAddress", "socialInstagram", "socialFacebook", "socialYoutube", "footerNote", "updatedAt"]
+    },
+    "PaymentSettings": {
+      "title": "PaymentSettings",
+      "description": "Publicly readable non-secret payment provider display settings. Secret credentials stay exclusively server-side.",
+      "type": "object",
+      "properties": {
+        "codEnabled": { "type": "boolean" },
+        "codInstructions": { "type": "string", "maxLength": 300 },
+        "bkashEnabled": { "type": "boolean" },
+        "bkashNumber": { "type": "string", "maxLength": 32 },
+        "bkashAccountType": { "type": "string", "enum": ["Personal", "Agent", "Merchant"] },
+        "bkashMode": { "type": "string", "enum": ["disabled", "manual_reference", "merchant_pending"] },
+        "bkashInstructions": { "type": "string", "maxLength": 300 },
+        "nagadEnabled": { "type": "boolean" },
+        "nagadNumber": { "type": "string", "maxLength": 32 },
+        "nagadAccountType": { "type": "string", "enum": ["Personal", "Agent", "Merchant"] },
+        "nagadMode": { "type": "string", "enum": ["disabled", "manual_reference", "merchant_pending"] },
+        "nagadInstructions": { "type": "string", "maxLength": 300 },
+        "rocketEnabled": { "type": "boolean" },
+        "rocketNumber": { "type": "string", "maxLength": 32 },
+        "rocketAccountType": { "type": "string", "enum": ["Personal", "Agent", "Merchant"] },
+        "rocketMode": { "type": "string", "enum": ["disabled", "manual_reference", "merchant_pending"] },
+        "rocketInstructions": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["codEnabled", "codInstructions", "bkashEnabled", "bkashNumber", "bkashMode", "bkashInstructions", "nagadEnabled", "nagadNumber", "nagadMode", "nagadInstructions", "rocketEnabled", "rocketNumber", "rocketMode", "rocketInstructions", "updatedAt"]
+    },
+    "ChatbotFaq": {
+      "title": "ChatbotFaq",
+      "description": "Admin-managed support chatbot Question & Answer entry used strictly for rule-based auto-replies.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "answer": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "keywords": { "type": "array", "description": "Up to 20 matching keywords or phrases." },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "answer", "keywords", "isActive", "sortOrder", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Explicit admin grants managed by bootstrapped admin."
+    },
+    "/adminEmails/{emailId}": {
+      "schema": { "$ref": "#/entities/AdminEmail" },
+      "description": "Verified email allowlist granting Admin Panel access."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profiles with PII strictly restricted to owner and admins."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Storefront categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront catalog products."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Homepage promotional slider banners."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Full customer orders with PII isolated to owner and admins. Supports guest creation."
+    },
+    "/orderTracking/{orderNumber}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Strictly non-PII order status lookup keyed by unique Order ID (exact get only; list denied)."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Customer support threads keyed by customer UID."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Real-time messages inside a customer support conversation."
+    },
+    "/settings/site": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public storefront branding and configuration."
+    },
+    "/settings/payments": {
+      "schema": { "$ref": "#/entities/PaymentSettings" },
+      "description": "Non-secret payment method configuration."
+    },
+    "/chatbotFaqs/{faqId}": {
+      "schema": { "$ref": "#/entities/ChatbotFaq" },
+      "description": "Admin-managed FAQ entries for the strict rule-based live support chatbot."
+    }
+  }
+}

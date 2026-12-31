@@ -1,0 +1,45 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isBootstrapAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'mssabbirload@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isImageFile() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|gif|svg\\+xml)');
+    }
+
+    // Public catalog, category, banner, and branding assets (Admin upload only)
+    match /catalog/{allPaths=**} {
+      allow read: if true;
+      allow write: if isBootstrapAdmin() && isImageFile();
+    }
+
+    match /categories/{allPaths=**} {
+      allow read: if true;
+      allow write: if isBootstrapAdmin() && isImageFile();
+    }
+
+    match /banners/{allPaths=**} {
+      allow read: if true;
+      allow write: if isBootstrapAdmin() && isImageFile();
+    }
+
+    match /branding/{allPaths=**} {
+      allow read: if true;
+      allow write: if isBootstrapAdmin() && isImageFile();
+    }
+
+    // Default deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

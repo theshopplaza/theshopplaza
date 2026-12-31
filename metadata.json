@@ -1,0 +1,6 @@
+{
+  "name": "Marlowe",
+  "description": "Ultra-premium direct-to-consumer e-commerce platform and role-protected Admin Panel powered by Firebase Authentication, Cloud Firestore, and Firebase Storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
