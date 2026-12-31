@@ -9,6 +9,14 @@ interface SmartImageProps {
   darkFallback?: boolean;
 }
 
+function resolveAssetUrl(src: string): string {
+  const trimmed = src.trim();
+  if (trimmed.startsWith('/src/assets/') || trimmed.startsWith('/assets/')) {
+    return `.${trimmed}`;
+  }
+  return trimmed;
+}
+
 export function SmartImage({
   src,
   alt,
@@ -17,8 +25,9 @@ export function SmartImage({
   darkFallback = false,
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
+  const resolvedSrc = src ? resolveAssetUrl(src) : '';
 
-  if (!src || failed) {
+  if (!resolvedSrc || failed) {
     return (
       <div
         className={`flex flex-col items-center justify-center gap-2 select-none ${
@@ -41,7 +50,7 @@ export function SmartImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
